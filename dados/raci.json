@@ -1,6 +1,6 @@
 {
-  "fonte": "[OFICIAL] RACI ANALISES - RESULTADOS, aba \"Analistas - RACI Geral v2\" (enviada pela Isa em 17/11/2026)",
-  "totalAcoes": 569,
+  "fonte": "[OFICIAL] RACI ANALISES - RESULTADOS, aba \"Analistas - RACI Geral v2\" (enviada pela Isa em 17/11/2026); GGB: RACI_WKS 22.04 (enviada em 01/12/2026)",
+  "totalAcoes": 675,
   "comMaisDeUmR": 50,
   "semR": [
     {
@@ -2534,6 +2534,252 @@
             {
               "id": null,
               "nome": "Plano de ação (desvios)",
+              "comR": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sigla": "GGB",
+      "total": 42,
+      "clusters": [
+        {
+          "nome": "Planejamento dos programas e editais",
+          "acoes": [
+            {
+              "id": null,
+              "nome": "Estabelecer plano de ação para cada Programa (com cronograma)",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Estabelecer plano de ação de cada edital",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "[Jurídico - cláusula de sigilo] Assegurar que empregados e subcontratadas com acesso a informações restritas cumpram as obrigações de sigilo",
+              "comR": []
+            }
+          ]
+        },
+        {
+          "nome": "Comissões e publicação dos editais",
+          "acoes": [
+            {
+              "id": null,
+              "nome": "Indicar profissionais e garantir sua participação na Comissão Organizadora do Edital, representando o Instituto Ânima",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Indicar profissionais e garantir sua participação na Comissão de Avaliação de candidatos, representando o Instituto Ânima",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Nomear Comissão Organizadora do Edital",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Nomear Comissão de Avaliação de candidatos",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Publicar Edital e documentos pertinentes",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Viabilizar as inscrições de candidatos e garantir a funcionalidade de links/sistemas para inscrição e upload de documentos",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Publicar, quando pertinente, documentação de encerramento prematuro ou suspensão/anulação de edital",
+              "comR": []
+            }
+          ]
+        },
+        {
+          "nome": "Seleção e avaliação de candidatos",
+          "acoes": [
+            {
+              "id": null,
+              "nome": "Atender a dúvidas processuais/operacionais de candidatos a bolsas durante o processo de seleção",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Realizar avaliação dos documentos pessoais",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Validar avaliações realizadas",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Gerenciar cronograma de trabalho (prazos, entregas) da Comissão de Avaliação de candidatos",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Solicitar aos candidatos esclarecimentos/documentações admissionais adicionais/eliminatórios, se demandados pela Comissão",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Solicitar aos candidatos esclarecimentos/documentações classificatórios adicionais, se demandados pela Comissão",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Documentar e elaborar atas de resultado do processo de avaliação de candidatos",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Providenciar assinaturas de atas ou retificações de atas de resultado da Comissão de Avaliação",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Publicar resultados, recursos e demais documentos pertinentes",
+              "comR": []
+            }
+          ]
+        },
+        {
+          "nome": "Contratualização e gestão das bolsas",
+          "acoes": [
+            {
+              "id": null,
+              "nome": "[Fluxo contínuo] Credenciar, por ordem de classificação, os interessados com credenciamento homologado",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "[Fluxo contínuo] Publicar no site do Instituto Ânima a listagem de credenciados conforme classificação",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "[Fluxo contínuo] Publicar no site do Instituto Ânima a listagem de convocados, conforme vagas e critérios do edital",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "[Fluxo contínuo] Convocar o candidato credenciado para assinatura do termo de outorga de bolsa, por ordem de classificação",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Emitir documentos como Termos de Outorga de Bolsa e demais documentos contratuais",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Comunicar candidato selecionado ou bolsista sobre assinaturas de Termos de Outorga e demais documentos contratuais",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Monitorar assinaturas/registros de Termos de Outorga e demais documentos contratuais",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Notificar inobservância/descumprimento de qualquer disposição do Edital pelo(s) bolsista(s)",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Rescindir a concessão da bolsa na hipótese de inobservância/descumprimento do Edital",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Notificar ocorrência de fato cuja gravidade justifique o cancelamento da(s) bolsa(s)",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Cancelar a concessão da bolsa por ocorrência de fato cuja gravidade justifique o cancelamento",
+              "comR": []
+            }
+          ]
+        },
+        {
+          "nome": "Cronogramas e relatórios de pesquisa",
+          "acoes": [
+            {
+              "id": null,
+              "nome": "Gerenciar cronogramas do edital de pesquisa",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Comunicar previamente a bolsistas e gestores dos programas os prazos de entrega de relatórios de pesquisa",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Solicitar os relatórios produzidos pelo(s) bolsista(s) de pesquisa",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Monitorar prazos de entrega de relatórios produzidos pelos bolsistas de pesquisa",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Arquivar os relatórios produzidos pelos bolsistas de pesquisa",
+              "comR": []
+            }
+          ]
+        },
+        {
+          "nome": "Gestão financeira das bolsas",
+          "acoes": [
+            {
+              "id": null,
+              "nome": "Elaborar proposta (planejamento) financeira, incluindo DOA, a ser aprovada por todas as partes",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Formalizar orçamento e repasse de DOA (Despesas Operacionais e Administrativas)",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Apresentar relatório mensal da apuração da contribuição (custeio das bolsas e DOA)",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Realizar pagamento dos bolsistas conforme condições estabelecidas",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Informar a ocorrência de fatos imprevistos e despesas não cobertas por DOA (ações trabalhistas, custos processuais, acidentes pessoais etc.)",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Solicitar documentos e informações necessários à aprovação ou execução da pesquisa",
+              "comR": []
+            },
+            {
+              "id": null,
+              "nome": "Informar demandas de utilização de recursos humanos necessários às atividades",
               "comR": []
             }
           ]
