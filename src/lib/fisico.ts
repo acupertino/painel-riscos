@@ -19,7 +19,7 @@ import { ficaForaDoRelatorio } from '@/lib/relatorio'
 
 // As esteiras de produção ficam fora do Relatório e do Resumo, mas aqui entram: são a rubrica Conteúdo (pedido
 // de 10/11/2026). As outras exclusões do Relatório continuam valendo.
-const ficaFora = (nome: string) => ficaForaDoRelatorio(nome) && !/esteira de produ/i.test(nome.normalize('NFD').replace(/[̀-ͯ]/g, ''))
+export const ficaFora = (nome: string) => ficaForaDoRelatorio(nome) && !/esteira de produ/i.test(nome.normalize('NFD').replace(/[̀-ͯ]/g, ''))
 import { ultimaData } from '@/lib/quadroRestrito'
 import type { Celula, Planilha } from '@/lib/xlsx'
 
@@ -75,10 +75,10 @@ export function rubricaDoTexto(t: string | null | undefined): Rubrica | null {
   return RUBRICAS.find(r => s.startsWith(semAcento(r).slice(0, 6))) ?? null
 }
 
-const rubricaDaLinha = (c: Record<string, string>) => rubricaDoTexto(c['RUBRICA'] ?? c['Rubrica']) ?? rubricaDoTexto(c['Texto'])
-const status = (c: Record<string, string>) => c['STATUS'] ?? c['Status'] ?? c['STATUS DO PROCESSO'] ?? null
-const fimPrevisto = (c: Record<string, string>) => ultimaData(c['Fim projetado'] ?? c['Fim previsto'] ?? c['TÉRMINO PREVISTO'] ?? null)
-const fimReal = (c: Record<string, string>) => ultimaData(c['Fim real'] ?? c['TÉRMINO REAL'] ?? null)
+export const rubricaDaLinha = (c: Record<string, string>) => rubricaDoTexto(c['RUBRICA'] ?? c['Rubrica']) ?? rubricaDoTexto(c['Texto'])
+export const status = (c: Record<string, string>) => c['STATUS'] ?? c['Status'] ?? c['STATUS DO PROCESSO'] ?? null
+export const fimPrevisto = (c: Record<string, string>) => ultimaData(c['Fim projetado'] ?? c['Fim previsto'] ?? c['TÉRMINO PREVISTO'] ?? null)
+export const fimReal = (c: Record<string, string>) => ultimaData(c['Fim real'] ?? c['TÉRMINO REAL'] ?? null)
 
 const GAV = 'Avaliações_GAV'
 // Avaliações de EDUFIN e Pé-de-Meia retiradas da rubrica Avaliação de Educação Financeira (Isa, 24/11/2026):
@@ -119,6 +119,23 @@ const RELACOES: { quadro: string; grupo?: string; programa?: Programa; rubrica?:
 const eixoPublico = (quadro: string, programas: Programa[]) => quadro === ADVOCACY && programas.includes('Educação Socioemocional')
 const relacaoDe = (l: LinhaBruta) => RELACOES.find(r => r.quadro === l.quadro && (!r.grupo || semAcento(r.grupo) === semAcento(l.grupo)))
 
+// Programas da linha pelas siglas (nome, ação-mãe, grupo, colunas) e pelas relações da Isa. Usado também pela aba
+// Projetado x executado. `fora` = linha sem sigla que a Isa tirou da conta (agendas e entregáveis com SEDUC).
+export function programasDaLinha(l: LinhaBruta, mae: LinhaBruta | undefined): { programas: Programa[]; fora: boolean; relacao?: (typeof RELACOES)[number] } {
+  const oferta = l.colunas[OFERTA] ?? mae?.colunas[OFERTA] ?? ''
+  const fontes = [l.nome, l.mae, l.grupo, COLUNAS_PROGRAMA.map(c => l.colunas[c] ?? mae?.colunas[c]).filter(Boolean).join(' · ')]
+  const programas: Programa[] = OFERTA_GM.test(oferta) ? ['Diretores Escolares'] : (fontes.map(programasDoTexto).find(p => p.length) ?? [])
+  if (programas.length) return { programas, fora: false }
+  const relacao = relacaoDe(l)
+  return { programas: relacao?.programa ? [relacao.programa] : [], fora: !!relacao?.fora, relacao }
+}
+
+// Avaliação SE = avaliação de SE + avaliação de CP (Isa, 24/11/2026): a avaliação de CP conta também em Socioemocional.
+export const comAvaliacaoCpEmSe = (programas: Programa[], rubrica: Rubrica | null): Programa[] =>
+  rubrica === 'Avaliação' && programas.includes('Coordenação Pedagógica') && !programas.includes('Educação Socioemocional')
+    ? [...programas, 'Educação Socioemocional']
+    : programas
+
 export function acoesFisicas(linhas: LinhaBruta[]): AcaoFisica[] {
   const chave = (quadro: string, grupo: string, nome: string) => `${quadro}|${grupo}|${nome}`
   const maes = new Map(linhas.filter(l => !l.mae).map(l => [chave(l.quadro, l.grupo, l.nome), l]))
@@ -136,14 +153,12 @@ export function acoesFisicas(linhas: LinhaBruta[]): AcaoFisica[] {
     if (ficaFora(l.nome) || (l.mae && ficaFora(l.mae)) || ficaFora(l.grupo)) continue
     const st = status(l.colunas)
     if (st && /cancel|previsto para 2027/i.test(st)) continue
-    const fontes = [l.nome, l.mae, l.grupo, COLUNAS_PROGRAMA.map(c => l.colunas[c] ?? mae?.colunas[c]).filter(Boolean).join(' · ')]
-    let programas: Programa[] = OFERTA_GM.test(oferta) ? ['Diretores Escolares'] : (fontes.map(programasDoTexto).find(p => p.length) ?? [])
-    const relacao = programas.length ? undefined : relacaoDe(l)
-    if (relacao?.fora) continue
-    if (relacao?.programa) programas = [relacao.programa]
+    const daLinha = programasDaLinha(l, mae)
+    if (daLinha.fora) continue
+    const relacao = daLinha.relacao
+    let programas = daLinha.programas
     const rubrica = eixoPublico(l.quadro, programas) ? 'Eixo Público' : relacao?.rubrica ?? rubricaDaLinha(l.colunas) ?? (mae ? rubricaDaLinha(mae.colunas) : null) ?? RUBRICA_DO_QUADRO[l.quadro] ?? null
-    // Avaliação SE = avaliação de SE + avaliação de CP (Isa, 24/11/2026): a avaliação de CP conta também em Socioemocional.
-    if (rubrica === 'Avaliação' && programas.includes('Coordenação Pedagógica') && !programas.includes('Educação Socioemocional')) programas = [...programas, 'Educação Socioemocional']
+    programas = comAvaliacaoCpEmSe(programas, rubrica)
     acoes.push({
       quadro: l.quadro,
       grupo: l.grupo,

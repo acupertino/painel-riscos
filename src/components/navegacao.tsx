@@ -82,6 +82,12 @@ export const LINKS_RESTRITOS: LinkNavegacao[] = [
     icone: c => svg(c, <><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 5-6" /></>),
   },
   {
+    href: `${RESTRITO}/projetado-executado`,
+    rotulo: 'Projetado x executado por rubrica',
+    rotuloCurto: 'Projetado x executado',
+    icone: c => svg(c, <><line x1="3" y1="21" x2="21" y2="21" /><rect x="5" y="10" width="4" height="11" /><rect x="10" y="5" width="4" height="16" /><rect x="15" y="13" width="4" height="8" /></>),
+  },
+  {
     href: `${RESTRITO}/raci`,
     rotulo: 'Frentes por área (RACI)',
     rotuloCurto: 'Frentes RACI',
